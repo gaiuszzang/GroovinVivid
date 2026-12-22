@@ -1,0 +1,18 @@
+.gradle/
+build/
+.kotlin/
+local.properties
+*.iml
+.idea/
+.DS_Store
+captures/
+.externalNativeBuild/
+.cxx/
+xcuserdata/
+*.xcworkspace/xcuserdata/
+sample/ios/build/
+kotlin-js-store/
+
+# Reference checkouts used only for design analysis. Never publish or build them.
+/references/
+sample/ios/*.xcodeproj/

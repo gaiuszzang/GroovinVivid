@@ -1,0 +1,35 @@
+[versions]
+# Kotlin / AGP / Compose Multiplatform must stay compatible with each other.
+# Baseline matches gaiuszzang/GroovinBottomSheet (Kotlin, AGP) and a known-good CMP 1.13 + Kotlin 2.4.21 + AGP 9.5.3 combo.
+kotlin = "2.4.21"
+agp = "9.5.3"
+compose-multiplatform = "1.13.0"
+androidx-activity = "1.13.0"
+kotlinx-coroutines = "1.11.0"
+maven-publish = "0.37.0"
+# Official GraphicsLayer.backdropRenderEffect (Android) landed in androidx compose-ui 1.14.0-alpha03.
+# Remove once Compose Multiplatform depends on a version that includes it.
+androidx-compose-ui-backdrop = "1.14.0-alpha03"
+
+[libraries]
+compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "compose-multiplatform" }
+compose-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "compose-multiplatform" }
+compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "compose-multiplatform" }
+compose-ui-test = { module = "org.jetbrains.compose.ui:ui-test", version.ref = "compose-multiplatform" }
+# Sample only.
+compose-components-resources = { module = "org.jetbrains.compose.components:components-resources", version.ref = "compose-multiplatform" }
+compose-material-icons-core = { module = "org.jetbrains.compose.material:material-icons-core", version = "1.7.3" }
+
+androidx-compose-ui = { module = "androidx.compose.ui:ui", version.ref = "androidx-compose-ui-backdrop" }
+# foundation must match ui: mixing ui alpha03 with foundation 1.13 crashes on touch (removed ComposeUiFlags).
+androidx-compose-foundation = { module = "androidx.compose.foundation:foundation", version.ref = "androidx-compose-ui-backdrop" }
+androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "androidx-activity" }
+kotlinx-coroutines-swing = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-swing", version.ref = "kotlinx-coroutines" }
+
+[plugins]
+kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
+compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+compose-multiplatform = { id = "org.jetbrains.compose", version.ref = "compose-multiplatform" }
+android-application = { id = "com.android.application", version.ref = "agp" }
+android-kotlin-multiplatform-library = { id = "com.android.kotlin.multiplatform.library", version.ref = "agp" }
+maven-publish = { id = "com.vanniktech.maven.publish", version.ref = "maven-publish" }
