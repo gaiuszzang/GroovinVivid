@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write  # needed to create the release tag
 
 concurrency:
   group: library-${{ github.workflow }}-${{ github.ref }}
@@ -64,3 +64,15 @@ jobs:
         # Runs on macOS because the iOS (Kotlin/Native) artifacts need an Apple host.
         # This task builds the release publication and uploads it to Maven Central in one run.
         run: ./gradlew :vivid:publishAndReleaseToMavenCentral --stacktrace
+
+      - name: Create tag and GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          VERSION_NAME="$(sed -n 's/^VERSION_NAME=//p' gradle.properties)"
+          gh release create "$VERSION_NAME" \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "$VERSION_NAME" \
+            --generate-notes
